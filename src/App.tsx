@@ -8,25 +8,47 @@ function App() {
     }
   }, []);
 
+  const hostname = window.location.hostname.toLowerCase()
+
   return (
-    <div className="w-screen h-screen flex flex-col items-center justify-between">
-      <div className='flex flex-col items-center justify-center h-full container'>
-        <img src={TrafficCone} alt="Traffic Cone" className='w-48 h-48' />
-        <div className="flex flex-col justify-center items-center mt-12">
-          <div className='flex items-center justify-center text-center'>
-            <div className='w-4 h-4 bg-yellow-500 me-3 rounded-full'>
-              <div className='w-4 h-4 bg-yellow-500 rounded-full animate-ping' />
-            </div>
-            <h1 className="text-xl text-wrap truncate"><span className="font-semibold">{window.location.hostname.toLowerCase()}</span> is under maintenance</h1>
+    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
+      <main className="flex-1 flex items-center justify-center px-6 py-16">
+        <div className="w-full max-w-md text-center">
+          <img
+            src={TrafficCone}
+            alt=""
+            className="mx-auto h-32 w-32 sm:h-40 sm:w-40 object-contain"
+          />
+
+          <div
+            role="status"
+            className="mt-10 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1 text-sm text-zinc-300"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-yellow-500 opacity-75 motion-safe:animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-yellow-500" />
+            </span>
+            Scheduled maintenance
           </div>
-          <p>See you soon 👋</p>
+
+          <h1 className="mt-6 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">
+            We’ll be right back
+          </h1>
+
+          <p className="mt-4 text-zinc-400 text-balance leading-relaxed">
+            <span className="font-medium text-zinc-200 break-all">{hostname}</span> is
+            temporarily down while we make some improvements. Thanks for your patience.
+          </p>
         </div>
-      </div>
-      <div className='p-2 flex md:flex-row flex-col items-center justify-center'>
-        <p>Powered by <a href="https://cloudflare.com" className='text-orange-500'>Cloudflare</a></p>
-        <p className='mx-2 hidden md:block'>|</p>
+      </main>
+
+      <footer className="border-t border-zinc-900 px-6 py-5 text-sm text-zinc-500 flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1">
+        <p>
+          Powered by Zoana
+        </p>
+        <span aria-hidden className="hidden sm:inline text-zinc-700">·</span>
         <p>&copy; HewkawAr {new Date().getFullYear()}</p>
-      </div>
+      </footer>
     </div>
   )
 }
