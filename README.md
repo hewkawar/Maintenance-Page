@@ -1,54 +1,41 @@
-# React + TypeScript + Vite
+# Maintenance Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple static page to show visitors while a site is down for maintenance.
 
-Currently, two official plugins are available:
+The page reads the current hostname, so one build works on any domain: it shows "**example.com** is temporarily down while we make some improvements." Any other path redirects to `/`, so deep links land on the same page.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Built with React 19, TypeScript, Vite and Tailwind CSS 4.
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Requires Node.js 18 or later.
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Then open the local URL Vite prints (usually http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+| Command           | What it does                                  |
+| ----------------- | --------------------------------------------- |
+| `npm run dev`     | Start the dev server with hot reload          |
+| `npm run build`   | Type-check and build static files to `dist/`  |
+| `npm run preview` | Serve the production build locally            |
+| `npm run lint`    | Run ESLint                                    |
+
+## Deploying
+
+Run `npm run build` and serve the `dist/` folder from any static host. To show the page during maintenance, point your domain (or a maintenance route on your proxy or CDN) at that host.
+
+## Customizing
+
+Everything lives in `src/App.tsx`:
+
+- **Message and heading:** edit the text in `<main>`.
+- **Footer credits:** edit the `<footer>` block.
+- **Image:** replace `src/assets/traffic-cone.png`.
+
+The colours and layout use Tailwind utility classes, and the base styles are in `src/index.css`.
